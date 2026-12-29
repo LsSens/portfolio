@@ -13,11 +13,15 @@ import { allowRequest } from "./_lib/rateLimit.js";
 
 export const config = { maxDuration: 30 };
 
-/** Modelos gratuitos do OpenRouter, em ordem de preferência. Todos aceitam desligar o raciocínio. */
+/**
+ * Modelos gratuitos do OpenRouter, em ordem de preferência e de provedores diferentes,
+ * para a fila de um não derrubar o chat. O GLM não aceita desligar o raciocínio.
+ */
 const MODELS = [
-  "google/gemma-4-31b-it:free",
-  "google/gemma-4-26b-a4b-it:free",
-  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  { model: "nvidia/nemotron-3.5-lightning:free", reasoning: { enabled: false }, max_tokens: 400 },
+  { model: "z-ai/glm-5.3:free", reasoning: { effort: "low" }, max_tokens: 1500 },
+  { model: "particle-ai/particle-1:free", reasoning: { enabled: false }, max_tokens: 400 },
+  { model: "google/gemma-4-31b-it:free", reasoning: { enabled: false }, max_tokens: 400 },
 ];
 const TOTAL_TIMEOUT = 25_000;
 const MODEL_TIMEOUT = 12_000;
@@ -41,22 +45,20 @@ const sameOrigin = (request: Request) => {
 /** Tenta um modelo por vez e devolve a primeira resposta com conteúdo, ou null. */
 async function askModels(apiKey: string, messages: ChatMessage[]): Promise<string | null> {
   const deadline = AbortSignal.timeout(TOTAL_TIMEOUT);
-  for (const model of MODELS) {
+  for (const options of MODELS) {
     if (deadline.aborted) break;
     try {
       const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          model,
+          ...options,
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             ...messages.map(({ role, content }) => ({ role, content })),
             { role: "system", content: REMINDER },
           ],
           temperature: 0.3,
-          max_tokens: 400,
-          reasoning: { enabled: false },
         }),
         signal: AbortSignal.any([deadline, AbortSignal.timeout(MODEL_TIMEOUT)]),
       });
@@ -64,9 +66,9 @@ async function askModels(apiKey: string, messages: ChatMessage[]): Promise<strin
       const content = data?.choices?.[0]?.message?.content;
       if (response.ok && typeof content === "string" && content.trim()) return content;
       // Nunca registrar a pergunta do visitante nem a chave.
-      console.error("OpenRouter falhou", model, response.status, String(data?.error?.message ?? "sem conteúdo").slice(0, 200));
+      console.error("OpenRouter falhou", options.model, response.status, String(data?.error?.message ?? "sem conteúdo").slice(0, 200));
     } catch (error) {
-      console.error("OpenRouter falhou", model, error instanceof Error ? error.name : "");
+      console.error("OpenRouter falhou", options.model, error instanceof Error ? error.name : "");
     }
   }
   return null;
