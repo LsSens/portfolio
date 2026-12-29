@@ -25,7 +25,9 @@ EXPERIÊNCIA PROFISSIONAL
 3. Movio, desenvolvedor full-stack e líder técnico, de janeiro de 2024 a abril de 2025.
    - Plataforma de entregas em tempo real e multiempresa: pedidos, status, rotas e localização do entregador. Mais de 10 mil entregas por dia e mais de mil comércios atendidos.
    - API em Node.js, TypeScript e PHP/Laravel, com PostgreSQL, Redis e WebSocket. App do entregador em React Native (Expo). Painel web em React com Redux.
-   - Docker, com redução de cerca de 70% no custo de infraestrutura, e pipelines de dados com Databricks e Spark.
+   - Usou Docker.
+   - O custo de infraestrutura caiu cerca de 70%.
+   - Trabalhou com pipelines de dados em Databricks e Spark.
 4. Sendio, desenvolvedor full-stack, de setembro de 2022 a janeiro de 2024.
    - App em React Native com chat em tempo real (Firebase e WebSocket).
    - APIs em Node.js e TypeScript, com integração ao WhatsApp Business e a gateways de pagamento.
