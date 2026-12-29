@@ -4,23 +4,26 @@ import { FormattedRepository, GitHubUser } from '@/types/github';
 import { GITHUB_CONFIG } from '@/config/github';
 
 export const useGitHub = () => {
-  const [starredRepos, setStarredRepos] = useState<FormattedRepository[]>([]);
+  const [featuredRepos, setFeaturedRepos] = useState<FormattedRepository[]>([]);
   const [userInfo, setUserInfo] = useState<GitHubUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchStarredRepositories = async () => {
+  const fetchFeaturedRepositories = async () => {
     try {
       setLoading(true);
       setError(null);
       
-      const repos = await githubService.getStarredRepositories(1, GITHUB_CONFIG.REPOS_PER_PAGE);
-      const formattedRepos = repos.map(repo => githubService.formatRepositoryForDisplay(repo));
+      const repos = await githubService.getPublicRepositories(1, GITHUB_CONFIG.MAX_REPOS);
+      const formattedRepos = GITHUB_CONFIG.FEATURED.flatMap(({ name, description }) => {
+        const repo = repos.find(item => item.name === name);
+        return repo ? [githubService.formatRepositoryForDisplay({ ...repo, description })] : [];
+      });
       
-      setStarredRepos(formattedRepos);
+      setFeaturedRepos(formattedRepos);
     } catch (err) {
-      setError('Erro ao carregar repositórios favoritados');
-      console.error('Erro ao buscar repositórios favoritados:', err);
+      setError('Erro ao carregar projetos');
+      console.error('Erro ao buscar projetos:', err);
     } finally {
       setLoading(false);
     }
@@ -36,17 +39,17 @@ export const useGitHub = () => {
   };
 
   useEffect(() => {
-    fetchStarredRepositories();
+    fetchFeaturedRepositories();
     fetchUserInfo();
   }, []);
 
   const refreshData = () => {
-    fetchStarredRepositories();
+    fetchFeaturedRepositories();
     fetchUserInfo();
   };
 
   return {
-    starredRepos,
+    featuredRepos,
     userInfo,
     loading,
     error,

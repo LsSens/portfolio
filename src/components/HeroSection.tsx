@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Download, Mail, Linkedin, Github, MessageCircle } from "lucide-react";
+import { ArrowDown, Mail, MessageCircle } from "lucide-react";
 import { useGitHub } from "@/hooks/useGitHub";
 import { GITHUB_CONFIG } from "@/config/github";
 import SocialButtons from "./SocialButtons";
@@ -10,11 +10,6 @@ const HeroSection = () => {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     element?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const downloadCurriculum = () => {
-    const fileId = '1NCnEN_rR4DVdJqM71uYjP99v4WOQxJ4f';
-    window.open(`https://drive.google.com/uc?export=download&id=${fileId}`, '_blank');
   };
 
   return (
@@ -43,10 +38,10 @@ const HeroSection = () => {
               <Button 
                 size="lg" 
                 className="group"
-                onClick={() => downloadCurriculum()}
+                onClick={() => scrollToSection('about')}
               >
-                <Download className="w-4 h-4 mr-2 group-hover:animate-bounce" />
-                Baixar curriculo
+                <MessageCircle className="w-4 h-4 mr-2 group-hover:animate-bounce" />
+                Pergunte à minha IA
               </Button>
               
               <Button 
@@ -73,12 +68,9 @@ const HeroSection = () => {
                 </div>
               ) : (
                 <img
-                  src={userInfo?.avatar_url || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=center"}
+                  src={userInfo?.avatar_url || "https://github.com/LsSens.png?size=400"}
                   alt={userInfo?.name || "Lucas Sens"}
                   className="w-80 h-80 rounded-full object-cover shadow-2xl border-4 border-white/10 hover:scale-105 transition-transform duration-300"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=center";
-                  }}
                 />
               )}
               

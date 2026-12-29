@@ -6,7 +6,7 @@ import { GITHUB_CONFIG } from "@/config/github";
 import LanguageBadge from "@/components/ui/language-badge";
 
 const ProjectsSection = () => {
-  const { starredRepos, loading, error } = useGitHub();
+  const { featuredRepos, loading, error } = useGitHub();
 
   if (loading) {
     return (
@@ -18,7 +18,7 @@ const ProjectsSection = () => {
             </h2>
             <div className="w-20 h-1 primary-gradient mx-auto mb-8"></div>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Carregando projetos favoritos do GitHub...
+              Carregando projetos do GitHub...
             </p>
           </div>
           
@@ -40,7 +40,7 @@ const ProjectsSection = () => {
             </h2>
             <div className="w-20 h-1 primary-gradient mx-auto mb-8"></div>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Erro ao carregar projetos favoritos do GitHub
+              Erro ao carregar projetos do GitHub
             </p>
           </div>
           
@@ -70,21 +70,18 @@ const ProjectsSection = () => {
           </h2>
           <div className="w-20 h-1 primary-gradient mx-auto mb-8"></div>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Uma seleção dos meus projetos favoritos do GitHub, 
+            Uma seleção dos meus projetos no GitHub, 
             demonstrando diferentes tecnologias e abordagens para resolver problemas complexos.
           </p>
         </div>
 
-        {starredRepos.length === 0 ? (
+        {featuredRepos.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-muted-foreground">Nenhum projeto favorito encontrado</p>
-            <p className="text-sm text-muted-foreground mt-2">
-              Adicione estrelas aos repositórios que deseja destacar no seu perfil do GitHub
-            </p>
+            <p className="text-muted-foreground">Nenhum projeto encontrado</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {starredRepos.map((project, index) => (
+            {featuredRepos.map((project, index) => (
               <Card 
                 key={project.githubUrl}
                 className="group overflow-hidden card-shadow hover:card-shadow-hover transition-smooth animate-scale-in border-0"

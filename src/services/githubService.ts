@@ -20,24 +20,7 @@ class GitHubService {
     }
   }
 
-  async getStarredRepositories(page: number = 1, perPage: number = GITHUB_CONFIG.REPOS_PER_PAGE): Promise<GitHubRepository[]> {
-    try {
-      const response = await fetch(
-        `${this.baseUrl}/users/${this.username}/starred?page=${page}&per_page=${perPage}&sort=updated`
-      );
-      
-      if (!response.ok) {
-        throw new Error(`Erro ao buscar repositórios favoritados: ${response.status}`);
-      }
-      
-      return await response.json();
-    } catch (error) {
-      console.error('Erro ao buscar repositórios favoritados:', error);
-      throw error;
-    }
-  }
-
-  async getPublicRepositories(page: number = 1, perPage: number = GITHUB_CONFIG.REPOS_PER_PAGE): Promise<GitHubRepository[]> {
+  async getPublicRepositories(page: number = 1, perPage: number = GITHUB_CONFIG.MAX_REPOS): Promise<GitHubRepository[]> {
     try {
       const response = await fetch(
         `${this.baseUrl}/users/${this.username}/repos?page=${page}&per_page=${perPage}&sort=updated&type=public`

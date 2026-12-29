@@ -16,7 +16,7 @@ const Navigation = () => {
   }, []);
 
   const navItems = [
-    { label: "Início", href: "#home" },
+    { label: "Início", href: "#hero" },
     { label: "Chat", href: "#about" },
     { label: "Projetos", href: "#projects" },
     { label: "Contato", href: "#contact" }

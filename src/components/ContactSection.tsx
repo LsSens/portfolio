@@ -33,8 +33,8 @@ const ContactSection = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "lucassenssousa@gmail.com",
-      href: "mailto:lucassenssousa@gmail.com"
+      value: "lucassousasens@gmail.com",
+      href: "mailto:lucassousasens@gmail.com"
     },
     {
       icon: Phone,

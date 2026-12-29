@@ -17,7 +17,7 @@
 ### ✨ Características Principais
 
 - 🎨 **Design Moderno**: Interface elegante e responsiva com Tailwind CSS
-- 💬 **Chat Interativo**: Sistema de chat simulado para interação com visitantes
+- 💬 **Chat Interativo**: IA que responde perguntas sobre o Lucas
 - 🔗 **Integração GitHub**: Exibição automática de projetos e informações do perfil
 - 📱 **Totalmente Responsivo**: Funciona perfeitamente em todos os dispositivos
 - ⚡ **Performance Otimizada**: Construído com Vite e React 18
@@ -137,7 +137,7 @@ src/
 - Animações de entrada
 
 ### 2. **Chat Interativo**
-- Sistema de chat simulado
+- IA com travas de assunto, de código e de uso
 - Interface responsiva e intuitiva
 - Histórico de mensagens
 - Funcionalidade de limpeza
@@ -160,6 +160,13 @@ src/
 - Integração com serviços externos
 
 ## 🔧 Configuração
+
+### IA do chat
+O chat chama `/api/chat`, uma função no servidor que usa modelos gratuitos do OpenRouter.
+
+- Defina `OPENROUTER_API_KEY` na Vercel (veja `.env.example`). Nunca use o prefixo `VITE_`.
+- O que a IA sabe fica em `api/_lib/profile.ts`; as travas, em `api/_lib/guard.ts`.
+- Para testar o chat localmente, use `npx vercel dev`.
 
 ### Integração GitHub
 Para usar a integração com GitHub, configure as seguintes variáveis:
