@@ -22,11 +22,10 @@ EXPERIÊNCIA PROFISSIONAL
 2. Constr Up, desenvolvedor back-end, de abril a setembro de 2025.
    - E-commerce white-label para lojas de materiais de construção, com suporte a 15 mil acessos simultâneos.
    - PHP/Laravel, Node.js e TypeScript, interfaces em React, SSR com Nuxt.js, Amazon S3, Docker e testes unitários com Jest. Também atendia incidentes de produção.
-3. Plataforma de entregas em tempo real, desenvolvedor full-stack e líder técnico, de janeiro de 2024 a abril de 2025.
-   - Sistema multiempresa com pedidos, status, rotas e localização do entregador.
+3. Movio, desenvolvedor full-stack e líder técnico, de janeiro de 2024 a abril de 2025.
+   - Plataforma de entregas em tempo real e multiempresa: pedidos, status, rotas e localização do entregador. Mais de 10 mil entregas por dia e mais de mil comércios atendidos.
    - API em Node.js, TypeScript e PHP/Laravel, com PostgreSQL, Redis e WebSocket. App do entregador em React Native (Expo). Painel web em React com Redux.
-   - Docker, e pipelines de dados com Databricks e Spark.
-   - O nome da empresa não está neste perfil. Se perguntarem, diga que esse detalhe pode ser visto direto com o Lucas.
+   - Docker, com redução de cerca de 70% no custo de infraestrutura, e pipelines de dados com Databricks e Spark.
 4. Sendio, desenvolvedor full-stack, de setembro de 2022 a janeiro de 2024.
    - App em React Native com chat em tempo real (Firebase e WebSocket).
    - APIs em Node.js e TypeScript, com integração ao WhatsApp Business e a gateways de pagamento.
