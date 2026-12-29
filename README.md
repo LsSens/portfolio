@@ -18,7 +18,7 @@
 
 - 🎨 **Design Moderno**: Interface elegante e responsiva com Tailwind CSS
 - 💬 **Chat Interativo**: IA que responde perguntas sobre o Lucas
-- 🔗 **Integração GitHub**: Exibição automática de projetos e informações do perfil
+- 🔗 **Projetos com código**: Trechos reais dos repositórios, com as linhas principais marcadas
 - 📱 **Totalmente Responsivo**: Funciona perfeitamente em todos os dispositivos
 - ⚡ **Performance Otimizada**: Construído com Vite e React 18
 - 🎭 **Animações Suaves**: Transições e animações CSS para melhor UX
@@ -108,22 +108,21 @@ src/
 │   ├── ui/             # Componentes UI base (Shadcn/ui)
 │   ├── HeroSection.tsx # Seção principal do portfólio
 │   ├── ChatSection.tsx # Sistema de chat interativo
-│   ├── ProjectsSection.tsx # Exibição de projetos GitHub
+│   ├── ProjectsSection.tsx # Projetos com trechos de código
+│   ├── CodeReader.tsx      # Leitor dos trechos
+│   ├── ExperienceSection.tsx # Experiência profissional
 │   ├── AboutSection.tsx    # Seção sobre o desenvolvedor
 │   ├── ContactSection.tsx  # Formulário de contato
 │   └── Navigation.tsx      # Navegação principal
 ├── hooks/              # Custom hooks React
-│   ├── useGitHub.ts    # Hook para integração GitHub
 │   └── useMobile.tsx   # Hook para detecção mobile
 ├── pages/              # Páginas da aplicação
 │   ├── Index.tsx       # Página principal
 │   └── NotFound.tsx    # Página 404
-├── services/           # Serviços externos
-│   └── githubService.ts # API GitHub
+├── data/               # Projetos, trechos de código e experiência
 ├── config/             # Configurações
-│   ├── github.ts       # Configurações GitHub
+│   ├── links.ts        # Contatos e redes
 │   └── languages.ts    # Configurações de idiomas
-├── types/              # Definições TypeScript
 ├── lib/                # Utilitários e helpers
 └── assets/             # Recursos estáticos
 ```
@@ -142,11 +141,9 @@ src/
 - Histórico de mensagens
 - Funcionalidade de limpeza
 
-### 3. **Projetos GitHub**
-- Integração automática com API GitHub
-- Exibição de repositórios favoritos
-- Estatísticas de stars e forks
-- Linguagens de programação destacadas
+### 3. **Projetos**
+- Trechos reais dos repositórios, com link para a linha no GitHub
+- Linhas principais marcadas e explicadas
 
 ### 4. **Seção Sobre**
 - Descrição profissional
@@ -168,17 +165,8 @@ O chat chama `/api/chat`, uma função no servidor que usa modelos gratuitos do 
 - O que a IA sabe fica em `api/_lib/profile.ts`; as travas, em `api/_lib/guard.ts`.
 - Para testar o chat localmente, use `npx vercel dev`.
 
-### Integração GitHub
-Para usar a integração com GitHub, configure as seguintes variáveis:
-
-```typescript
-// src/config/github.ts
-export const GITHUB_CONFIG = {
-  username: 'seu-usuario-github',
-  token: process.env.GITHUB_TOKEN, // Token pessoal do GitHub
-  // ... outras configurações
-};
-```
+### Projetos em destaque
+Os textos ficam em `src/data/projects.ts` e os trechos de código em `src/data/excerpts.json`, copiados dos repositórios sem edição. Ao trocar um trecho, atualize também o link e o número da primeira linha.
 
 ### Personalização
 - **Cores**: Edite `tailwind.config.ts` para personalizar o tema

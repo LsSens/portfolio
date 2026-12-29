@@ -18,7 +18,18 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['"Familjen Grotesk"', 'system-ui', 'sans-serif'],
+				mono: ['"Martian Mono"', 'ui-monospace', 'monospace']
+			},
 			colors: {
+				cobalto: '#1F35C7',
+				marca: '#FFD23F',
+				nevoa: '#ECEFFA',
+				tinta: {
+					DEFAULT: '#161D42',
+					suave: '#4E5678'
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

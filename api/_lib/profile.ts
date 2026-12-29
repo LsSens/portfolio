@@ -41,6 +41,7 @@ PROJETOS PÚBLICOS NO GITHUB (github.com/LsSens)
 - Nexo Assist: service desk de TI com um agente de IA que conversa com o funcionário, consulta chamados e só grava depois da confirmação. As regras de negócio ficam fora do modelo. Next.js e TypeScript.
 - Zero-Doc: ferramenta de linha de comando que lê o código de uma API e gera a documentação com IA. TypeScript.
 - Zero-Doc API: serviço que dá suporte ao Zero-Doc, com autenticação e créditos. TypeScript.
+- Backend ERP: API de ERP com usuários, papéis de acesso e conexão com o Mercado Livre. TypeScript, Express, DynamoDB e AWS Cognito.
 - Article System: gestão de artigos com autenticação JWT e permissões por papel. NestJS, TypeScript e PostgreSQL.
 - Site do escritório Marcos Faria Advocacia, em Santos.
 - Este portfólio, com esta IA: React, TypeScript e Tailwind.

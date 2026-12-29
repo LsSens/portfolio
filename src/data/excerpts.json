@@ -1,0 +1,200 @@
+{
+  "nexo-duplicado": {
+    "file": "src/domain/plan.ts",
+    "url": "https://github.com/LsSens/nexo-assist/blob/305561cd7b65a93cec594f10e74ac9dd5fffd5bf/src/domain/plan.ts#L156-L168",
+    "start": 156,
+    "marked": [
+      1,
+      8
+    ],
+    "lines": [
+      "const duplicate = findSimilar(open, input.corpus);",
+      "if (duplicate) return draftUpdate(input, duplicate, input.corpus);",
+      "const recent = input.ownTickets.find(",
+      "  (ticket) =>",
+      "    ticket.resolvedAt &&",
+      "    input.now.getTime() - new Date(ticket.resolvedAt).getTime() <= WEEK_MS &&",
+      "    findSimilar([ticket], input.corpus),",
+      ");",
+      "if (recent) return draftReopen(input, recent, input.corpus);",
+      "",
+      "const affected = affectedFrom(input.optionId, signals);",
+      "if (!affected) return askAffected(input, signals, article);",
+      "return showCreateDraft(input, signals, affected, article);"
+    ]
+  },
+  "nexo-privacidade": {
+    "file": "src/server/tickets.ts",
+    "url": "https://github.com/LsSens/nexo-assist/blob/305561cd7b65a93cec594f10e74ac9dd5fffd5bf/src/server/tickets.ts#L100-L105",
+    "start": 100,
+    "marked": [
+      2
+    ],
+    "lines": [
+      "function getSync(id: string, requesterId: string): Ticket | null {",
+      "  const row = getDb()",
+      "    .prepare(\"SELECT * FROM tickets WHERE id = ? AND requester_id = ?\")",
+      "    .get(id, requesterId) as TicketRow | undefined;",
+      "  return row ? mapTicket(row) : null;",
+      "}"
+    ]
+  },
+  "nexo-sla": {
+    "file": "src/domain/sla.ts",
+    "url": "https://github.com/LsSens/nexo-assist/blob/305561cd7b65a93cec594f10e74ac9dd5fffd5bf/src/domain/sla.ts#L34-L47",
+    "start": 34,
+    "marked": [
+      6,
+      8,
+      10
+    ],
+    "lines": [
+      "export function addBusinessHours(start: Date, hours: number): Date {",
+      "  let cursor = snapToBusiness(start);",
+      "  let left = hours;",
+      "  while (left > 1e-9) {",
+      "    const wall = wallOf(cursor);",
+      "    const end = fromWall(wall.y, wall.m, wall.d, CLOSE, 0);",
+      "    const available = (end.getTime() - cursor.getTime()) / 3_600_000;",
+      "    if (left <= available + 1e-9) return new Date(cursor.getTime() + left * 3_600_000);",
+      "    left -= Math.max(available, 0);",
+      "    const next = addCalendarDays(wall, 1);",
+      "    cursor = snapToBusiness(fromWall(next.y, next.m, next.d, OPEN, 0));",
+      "  }",
+      "  return cursor;",
+      "}"
+    ]
+  },
+  "zero-webhook": {
+    "file": "src/services/webhook.service.ts",
+    "url": "https://github.com/LsSens/zero-doc-api/blob/b74777db4808db9d2b14fa683f5ea3363fde2ce9/src/services/webhook.service.ts#L10-L22",
+    "start": 10,
+    "marked": [
+      5,
+      8,
+      9
+    ],
+    "lines": [
+      "case 'checkout.session.completed': {",
+      "  const session = event.data.object as Stripe.Checkout.Session;",
+      "",
+      "  const completedTransaction = await Transaction.findOne({",
+      "    stripeSessionId: session.id,",
+      "    status: 'completed'",
+      "  });",
+      "",
+      "  if (completedTransaction) {",
+      "    return { processed: false, reason: 'Session already processed' };",
+      "  }",
+      "",
+      "  const pendingTransaction = await Transaction.findOne({ stripeSessionId: session.id });"
+    ]
+  },
+  "zero-limpeza": {
+    "file": "src/ai-analyzer.ts",
+    "url": "https://github.com/LsSens/zero-doc/blob/c39751ef7e4a66242eccfc0ba55cdd3ee67c5288/src/ai-analyzer.ts#L277-L293",
+    "start": 277,
+    "marked": [
+      4,
+      10,
+      11
+    ],
+    "lines": [
+      "private filterAndCleanEndpoints(endpoints: RouteEndpoint[]): RouteEndpoint[] {",
+      "  const seen = new Map<string, RouteEndpoint>();",
+      "",
+      "  for (const endpoint of endpoints) {",
+      "    const key = `${endpoint.method}:${endpoint.path}`;",
+      "",
+      "    if (endpoint.path === '/' && endpoint.group === 'Root') {",
+      "      continue;",
+      "    }",
+      "",
+      "    if (!seen.has(key)) {",
+      "      seen.set(key, endpoint);",
+      "    }",
+      "  }",
+      "",
+      "  return Array.from(seen.values());",
+      "}"
+    ]
+  },
+  "erp-chaves": {
+    "file": "src/services/marketplaceIntegrationService.ts",
+    "url": "https://github.com/LsSens/backend-erp/blob/7bf566337210da86986933efdc64e4ee579b0e89/src/services/marketplaceIntegrationService.ts#L29-L48",
+    "start": 29,
+    "marked": [
+      1,
+      2,
+      15,
+      17
+    ],
+    "lines": [
+      "const integration: DynamoDBMarketplaceIntegration = {",
+      "  PK: `USER#${userId}`,",
+      "  SK: `MARKETPLACE#${data.marketplaceType}#${id}`,",
+      "  id,",
+      "  userId,",
+      "  marketplaceType: data.marketplaceType,",
+      "  accessToken,",
+      "  refreshToken,",
+      "  sellerId,",
+      "  storeName,",
+      "  status: IntegrationStatus.ACTIVE,",
+      "  lastSyncAt: undefined,",
+      "  errorMessage: undefined,",
+      "  createdAt: now,",
+      "  updatedAt: now,",
+      "  GSI1PK: `MARKETPLACE#${data.marketplaceType}`,",
+      "  GSI1SK: `USER#${userId}#${id}`,",
+      "  GSI2PK: `STATUS#${IntegrationStatus.ACTIVE}`,",
+      "  GSI2SK: `USER#${userId}#${data.marketplaceType}#${id}`,",
+      "};"
+    ]
+  },
+  "artigos-rota": {
+    "file": "src/articles/articles.controller.ts",
+    "url": "https://github.com/LsSens/article-system/blob/8c2f46d9291e7b6d4d64c869636b1009675a2758/src/articles/articles.controller.ts#L28-L35",
+    "start": 28,
+    "marked": [
+      1,
+      6
+    ],
+    "lines": [
+      "@Controller('articles')",
+      "@UseGuards(JwtAuthGuard, PermissionsGuard)",
+      "export class ArticlesController {",
+      "  constructor(private readonly articlesService: ArticlesService) {}",
+      "",
+      "  @Post()",
+      "  @RequirePermissions('admin', 'editor')",
+      "  @ApiOperation({ summary: 'Create a new article' })"
+    ]
+  },
+  "artigos-dono": {
+    "file": "src/articles/articles.service.ts",
+    "url": "https://github.com/LsSens/article-system/blob/8c2f46d9291e7b6d4d64c869636b1009675a2758/src/articles/articles.service.ts#L75-L89",
+    "start": 75,
+    "marked": [
+      8,
+      9
+    ],
+    "lines": [
+      "async update(",
+      "  id: string,",
+      "  updateArticleDto: UpdateArticleDto,",
+      "  userId: string,",
+      "  userPermission: string,",
+      "): Promise<Article> {",
+      "  const article = await this.findOne(id);",
+      "",
+      "  if (userPermission !== 'admin' && article.authorId !== userId) {",
+      "    throw new ForbiddenException('You can only edit your own articles');",
+      "  }",
+      "",
+      "  Object.assign(article, updateArticleDto);",
+      "  return this.articleRepository.save(article);",
+      "}"
+    ]
+  }
+}

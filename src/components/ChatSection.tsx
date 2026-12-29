@@ -1,7 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Send, User, Bot } from "lucide-react";
 
 const GREETING =
   "Olá! Sou a IA do portfólio do Lucas Sens. Pergunte sobre a experiência, os projetos e as tecnologias dele.";
@@ -18,7 +15,6 @@ interface Message {
   id: number;
   text: string;
   isUser: boolean;
-  timestamp: Date;
   /** Assinatura do servidor, só nas respostas da IA. */
   sig?: string;
 }
@@ -28,8 +24,7 @@ const ChatSection = () => {
     {
       id: 1,
       text: GREETING,
-      isUser: false,
-      timestamp: new Date()
+      isUser: false
     }
   ]);
   const [inputMessage, setInputMessage] = useState("");
@@ -49,8 +44,7 @@ const ChatSection = () => {
     const newUserMessage: Message = {
       id: Date.now(),
       text,
-      isUser: true,
-      timestamp: new Date()
+      isUser: true
     };
 
     setMessages(prev => [...prev, newUserMessage]);
@@ -84,22 +78,15 @@ const ChatSection = () => {
 
     // O visitante limpou o chat enquanto a resposta chegava.
     if (conversation !== conversationRef.current) return;
-    setMessages(prev => [...prev, { id: Date.now() + 1, text: reply, isUser: false, timestamp: new Date(), sig }]);
+    setMessages(prev => [...prev, { id: Date.now() + 1, text: reply, isUser: false, sig }]);
     setIsLoading(false);
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
       e.preventDefault();
       sendMessage();
     }
-  };
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
   };
 
   const clearChat = () => {
@@ -108,139 +95,76 @@ const ChatSection = () => {
       {
         id: 1,
         text: GREETING,
-        isUser: false,
-        timestamp: new Date()
+        isUser: false
       }
     ]);
     setIsLoading(false);
   };
 
   return (
-    <section id="about" className="section-padding">
-      <div className="container-custom">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 animate-fade-in">
-            Converse com a minha IA
-          </h2>
-          <div className="w-20 h-1 primary-gradient mx-auto mb-8"></div>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Pergunte sobre minha experiência, meus projetos e as tecnologias que uso.
-            Quem responde é uma IA que conhece o meu currículo.
+    <section id="ia" className="on-cobalto section bg-cobalto text-white">
+      <div className="wrap grid lg:grid-cols-12 gap-x-12 gap-y-10">
+        <div className="lg:col-span-5">
+          <h2 className="title-section">Pergunte à minha IA</h2>
+          <p className="mt-5 text-lg leading-relaxed max-w-[46ch]">
+            Ela conhece meu currículo e meus projetos, e só responde sobre isso.
           </p>
+          <ul className="mt-8 space-y-3">
+            {SUGGESTIONS.map((suggestion) => (
+              <li key={suggestion}>
+                <button type="button" className="link-light text-left text-lg" disabled={isLoading} onClick={() => sendMessage(suggestion)}>
+                  {suggestion}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-          <Card className="border-0 card-shadow animate-fade-in">
-            <CardHeader className="bg-gradient-to-r from-primary/5 to-primary/10 border-b">
-              <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center text-lg">
-                  <Bot className="w-5 h-5 mr-2 text-primary" />
-                  IA do Lucas Sens
-                </CardTitle>
-                <div className="flex gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={clearChat}
-                    className="text-muted-foreground hover:text-primary"
-                  >
-                    Limpar Chat
-                  </Button>
-                </div>
-              </div>
-            </CardHeader>
-
-            <CardContent className="p-0">
-              <div ref={listRef} aria-live="polite" className="h-96 overflow-y-auto p-6 space-y-4">
-                {messages.map((message) => (
-                  <div
-                    key={message.id}
-                    className={`flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
-                  >
-                    <div
-                      className={`max-w-[85%] p-4 rounded-2xl ${message.isUser
-                          ? 'bg-primary text-primary-foreground ml-8'
-                          : 'bg-secondary text-secondary-foreground mr-8'
-                        }`}
-                    >
-                      <div className="flex items-start space-x-3">
-                        {!message.isUser && (
-                          <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-1">
-                            <Bot className="w-4 h-4 text-primary" />
-                          </div>
-                        )}
-                        {message.isUser && (
-                          <div className="w-8 h-8 rounded-full bg-primary-foreground/20 flex items-center justify-center flex-shrink-0 mt-1">
-                            <User className="w-4 h-4 text-primary-foreground" />
-                          </div>
-                        )}
-                        <div className="flex-1">
-                          <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.text}</p>
-                          <p className={`text-xs mt-2 opacity-70`}>
-                            {formatTime(message.timestamp)}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
-                {isLoading && (
-                  <div className="flex justify-start">
-                    <div className="bg-secondary text-secondary-foreground p-4 rounded-2xl mr-8">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                          <Bot className="w-4 h-4 text-primary" />
-                        </div>
-                        <div className="flex space-x-1">
-                          <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce"></div>
-                          <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                          <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {messages.length === 1 && !isLoading && (
-                  <div className="flex flex-wrap gap-2">
-                    {SUGGESTIONS.map((suggestion) => (
-                      <Button key={suggestion} variant="outline" size="sm" className="rounded-full h-auto whitespace-normal text-left" onClick={() => sendMessage(suggestion)}>
-                        {suggestion}
-                      </Button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="p-6 border-t bg-secondary/20">
-                <div className="flex space-x-3">
-                  <input
-                    type="text"
-                    aria-label="Sua pergunta"
-                    maxLength={MAX_CHARS}
-                    value={inputMessage}
-                    onChange={(e) => setInputMessage(e.target.value)}
-                    onKeyPress={handleKeyPress}
-                    placeholder="Pergunte sobre o Lucas..."
-                    className="flex-1 min-w-0 p-3 border border-input rounded-full focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth resize-none"
-                    disabled={isLoading}
-                  />
-                  <Button
-                    aria-label="Enviar pergunta"
-                    onClick={() => sendMessage()}
-                    disabled={!inputMessage.trim() || isLoading}
-                    className="px-6 rounded-full primary-gradient text-primary-foreground hover:opacity-90 transition-smooth"
-                  >
-                    <Send className="w-4 h-4" />
-                  </Button>
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground text-center">
-                  Respostas geradas por IA, que pode errar. Não envie dados pessoais.
+        <div className="on-papel lg:col-span-7 min-w-0 bg-white text-tinta rounded-md">
+          <div ref={listRef} aria-live="polite" className="h-[24rem] overflow-y-auto p-5 md:p-7 space-y-5">
+            {messages.map((message) => (
+              <div key={message.id} className={message.isUser ? "flex justify-end" : ""}>
+                <p
+                  className={`whitespace-pre-wrap break-words leading-relaxed ${
+                    message.isUser ? "bg-marca rounded-md px-4 py-3 max-w-[85%]" : "max-w-[58ch]"
+                  }`}
+                >
+                  <span className="sr-only">{message.isUser ? "Você: " : "IA: "}</span>
+                  {message.text}
                 </p>
               </div>
-            </CardContent>
-          </Card>
+            ))}
+            {isLoading && <p className="text-tinta-suave">Escrevendo a resposta…</p>}
+          </div>
+
+          <div className="p-5 md:p-7 pt-0 md:pt-0">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                aria-label="Sua pergunta"
+                maxLength={MAX_CHARS}
+                value={inputMessage}
+                onChange={(e) => setInputMessage(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Escreva sua pergunta"
+                className="field sm:flex-1 min-w-0"
+              />
+              <button
+                type="button"
+                onClick={() => sendMessage()}
+                disabled={!inputMessage.trim() || isLoading}
+                className="button button-cobalto"
+              >
+                Perguntar
+              </button>
+            </div>
+            <div className="mt-4 flex flex-wrap justify-between gap-x-6 gap-y-2 text-sm text-tinta-suave">
+              <p>A IA pode errar. Não envie dados pessoais.</p>
+              {messages.length > 1 && (
+                <button type="button" onClick={clearChat} className="link">Limpar conversa</button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

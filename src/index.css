@@ -1,19 +1,33 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/fonts/martian-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 99%;
-    --foreground: 220 13% 18%;
+    --background: 0 0% 100%;
+    --foreground: 230 50% 17%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 13% 18%;
+    --card-foreground: 230 50% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 13% 18%;
+    --popover-foreground: 230 50% 17%;
 
-    --primary: 220 91% 56%;
+    --primary: 232 73% 45%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 220 14% 96%;
@@ -30,15 +44,7 @@
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 220 91% 56%;
-
-    --primary-gradient: linear-gradient(135deg, 220 91% 56%, 260 91% 65%);
-    --hero-gradient: linear-gradient(135deg, 220 14% 96%, 0 0% 100%);
-    --card-shadow: 0 4px 6px -1px hsl(220 13% 91% / 0.1), 0 2px 4px -1px hsl(220 13% 91% / 0.06);
-    --card-shadow-hover: 0 10px 15px -3px hsl(220 13% 91% / 0.1), 0 4px 6px -2px hsl(220 13% 91% / 0.05);
-    
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ring: 232 73% 45%;
 
     --radius: 0.5rem;
 
@@ -103,46 +109,135 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground scroll-smooth;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  html {
+    scroll-padding-top: 4rem;
   }
 
-  html {
-    scroll-behavior: smooth;
+  body {
+    @apply bg-white text-tinta font-sans text-[1.0625rem] leading-[1.6];
+  }
+
+  :focus-visible {
+    outline: 3px solid theme("colors.cobalto");
+    outline-offset: 3px;
+  }
+
+  .on-cobalto :focus-visible {
+    outline-color: theme("colors.marca");
+  }
+
+  .on-papel :focus-visible {
+    outline-color: theme("colors.cobalto");
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
 @layer components {
-  .hero-gradient {
-    background: var(--hero-gradient);
+  .wrap {
+    @apply w-full max-w-[78rem] mx-auto px-5 md:px-10;
   }
 
-  .primary-gradient {
-    background: var(--primary-gradient);
+  .section {
+    @apply py-20 md:py-32;
   }
 
-  .card-shadow {
-    box-shadow: var(--card-shadow);
+  .title-hero {
+    @apply font-semibold text-balance;
+    font-size: clamp(2.5rem, 6.2vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
   }
 
-  .card-shadow-hover {
-    box-shadow: var(--card-shadow-hover);
+  .title-section {
+    @apply font-semibold text-balance;
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
   }
 
-  .transition-smooth {
-    transition: var(--transition-smooth);
+  .title-lead-project {
+    @apply font-semibold;
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
   }
 
-  .transition-bounce {
-    transition: var(--transition-bounce);
+  .title-project {
+    @apply font-semibold;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
   }
 
-  .section-padding {
-    @apply py-20 px-4 md:px-8 lg:px-16;
+  .lead {
+    @apply text-lg md:text-xl leading-relaxed max-w-[58ch];
   }
 
-  .container-custom {
-    @apply max-w-6xl mx-auto;
+  .link {
+    @apply text-cobalto underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  .link-light {
+    @apply text-white underline decoration-1 underline-offset-4 hover:decoration-2 hover:decoration-marca;
+  }
+
+  .button {
+    @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-lg font-semibold disabled:opacity-55 disabled:cursor-not-allowed;
+  }
+
+  .button-marca {
+    @apply bg-marca text-tinta hover:bg-white;
+  }
+
+  .button-cobalto {
+    @apply bg-cobalto text-white enabled:hover:bg-tinta;
+  }
+
+  .field {
+    @apply block w-full rounded-md border border-[#7C84A6] bg-white px-4 py-3 text-tinta placeholder:text-tinta-suave;
+  }
+
+  .code-line {
+    @apply flex pr-5;
+  }
+
+  .code-number {
+    @apply w-14 shrink-0 pr-4 text-right text-tinta-suave select-none;
+  }
+
+  .code-text {
+    @apply whitespace-pre;
+  }
+
+  /* O marca-texto: aponta as linhas que valem a leitura. */
+  .is-marked .code-text {
+    @apply -mx-1.5 px-1.5;
+    background: linear-gradient(theme("colors.marca"), theme("colors.marca")) left / 100% 100% no-repeat;
+  }
+
+  .tok-text {
+    color: #7a2453;
+  }
+
+  .tok-word {
+    color: theme("colors.cobalto");
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-marked .code-text {
+      animation: marcar 450ms ease-out 120ms backwards;
+    }
+  }
+
+  @keyframes marcar {
+    from {
+      background-size: 0% 100%;
+    }
   }
 }

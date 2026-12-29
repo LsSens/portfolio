@@ -1,28 +1,24 @@
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
-import ChatSection from "@/components/ChatSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import ChatSection from "@/components/ChatSection";
 import ContactSection from "@/components/ContactSection";
-const Index = () => {
-  return (
-    <div className="min-h-screen">
-      <Navigation />
-      <main>
-        <HeroSection />
-        <ChatSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
-      
-      <footer className="bg-primary text-primary-foreground py-8">
-        <div className="container-custom text-center">
-          <p className="text-sm opacity-90">
-            © {new Date().getFullYear()} Lucas Sens. Todos os direitos reservados. 
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
-};
+
+const Index = () => (
+  <>
+    <Navigation />
+    <main>
+      <HeroSection />
+      <ProjectsSection />
+      <ExperienceSection />
+      <ChatSection />
+      <ContactSection />
+    </main>
+    <footer className="wrap pb-10 text-tinta-suave">
+      <p>Lucas Sens, {new Date().getFullYear()}. Santos, SP.</p>
+    </footer>
+  </>
+);
 
 export default Index;
